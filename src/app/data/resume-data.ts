@@ -1,563 +1,427 @@
-export interface Skill {
-  name: string;
-  level: number; // 1-100
-  category: 'frontend' | 'backend' | 'tools' | 'other';
+export interface NavItem {
+  id: string;
+  label: string;
 }
 
-export interface Experience {
-  company: string;
-  position: string;
+export interface Metric {
+  value: string;
+  label: string;
+}
+
+export interface WorkItem {
+  index: string;
+  title: string;
+  kicker: string;
+  period: string;
+  featured?: boolean;
+  summary: string;
+  points: string[];
+  metrics: Metric[];
+  stack: string[];
+  links?: { label: string; href: string }[];
+}
+
+export interface Job {
+  period: string;
+  role: string;
+  org: string;
+  context: string;
   location: string;
-  startDate: string;
-  endDate: string;
-  responsibilities: string[];
+  current?: boolean;
+  bullets: string[];
+  stack: string[];
 }
 
-export interface Project {
-  name: string;
-  description: string;
-  technologies: string[];
-  company: string;
-  link?: string;
-  screenshot?: string;
-  icon?: string;
-  videoDemo?: string;  // URL to video demo (mp4, webm)
-  gifDemo?: string;    // URL to animated GIF preview
-  playground?: {       // Live code playground embed
-    type: 'codepen' | 'stackblitz' | 'codesandbox';
-    embedId: string;
-    defaultTab?: string;
-  };
-  featured?: boolean;  // Show featured badge
-  metrics?: {          // Project performance metrics
-    label: string;
-    value: string;
-    icon?: string;
-  }[];
+export interface SkillGroup {
+  title: string;
+  note: string;
+  items: string[];
+}
+
+export interface Principle {
+  title: string;
+  body: string;
 }
 
 export interface Education {
   degree: string;
   school: string;
   location: string;
-  startYear: number;
-  endYear: number;
-}
-
-export interface Testimonial {
-  name: string;
-  position: string;
-  company: string;
-  quote: string;
-  avatar?: string;
-}
-
-export interface Certification {
-  name: string;
-  issuer: string;
-  date: string;
-  credentialId?: string;
-  credentialUrl?: string;
-  icon?: string;
-}
-
-export interface BlogPost {
-  title: string;
-  excerpt: string;
-  date: string;
-  url: string;
-  image?: string;
-  tags: string[];
-  readingTime?: string;
-  codeSnippet?: {
-    language: string;
-    code: string;
-  };
-}
-
-export interface Statistic {
-  value: number;
-  label: string;
-  suffix?: string;
-  icon: string;
-}
-
-export interface Client {
-  name: string;
-  logo?: string;
-  icon?: string;
-  url?: string;
-}
-
-export interface CaseStudy {
-  title: string;
-  client: string;
-  industry: string;
-  duration: string;
-  problem: string;
-  solution: string;
-  results: string[];
-  technologies: string[];
-  metrics?: {
-    label: string;
-    value: string;
-    improvement?: string;
-  }[];
-  testimonial?: {
-    quote: string;
-    author: string;
-    position: string;
-  };
-  image?: string;
-}
-
-export interface Service {
-  name: string;
-  description: string;
-  icon: string;
-  features: string[];
-  price?: {
-    amount: number;
-    unit: string;  // 'hour', 'project', 'month'
-    note?: string;
-  };
-}
-
-export interface ChatWidgetConfig {
-  enabled: boolean;
-  provider: 'crisp' | 'tawkto';
-  siteId: string;  // Crisp website ID or Tawk.to property ID
-  widgetId?: string;  // Only for Tawk.to
-}
-
-export interface SocialLinks {
-  github?: string;
-  linkedin?: string;
-  twitter?: string;
-  website?: string;
-}
-
-export interface TrustBadge {
-  label: string;
-  icon: string;
-  tooltip?: string;
+  years: string;
 }
 
 export interface ResumeData {
   personalInfo: {
     name: string;
+    shortName: string;
     title: string;
+    tagline: string;
     phone: string;
+    phoneHref: string;
     email: string;
     location: string;
+    timezone: string;
     yearsExperience: number;
-    availableForWork: boolean;
-    availabilityStatus?: string;
-    calendlyUrl?: string;
-    chatWidget?: ChatWidgetConfig;
-    socialLinks?: SocialLinks;
-    trustBadges?: TrustBadge[];
-    lastProjectDate?: string;  // For "Recent Activity" indicator
+    availability: string;
+    resumePath: string;
+    socialLinks: { github: string; linkedin: string };
   };
+  nav: NavItem[];
   profile: string;
-  skills: Skill[];
-  experience: Experience[];
-  projects: Project[];
+  heroMetrics: Metric[];
+  heroCard: { label: string; value: string }[];
+  work: WorkItem[];
+  experience: Job[];
+  skills: SkillGroup[];
+  coreStack: string[];
+  principles: Principle[];
   education: Education;
-  testimonials: Testimonial[];
-  certifications: Certification[];
-  blogPosts: BlogPost[];
-  statistics: Statistic[];
-  clients: Client[];
-  caseStudies: CaseStudy[];
-  services: Service[];
 }
 
 export const RESUME_DATA: ResumeData = {
   personalInfo: {
     name: 'Dustine Lee A. Dequito',
-    title: 'Advanced App Engineering Specialist',
-    phone: '+(63) 0919 0676 411',
+    shortName: 'Dustine Dequito',
+    title: 'Senior Frontend Engineer · UI Tech Lead · Full-Stack TypeScript',
+    tagline:
+      'I build the frontend layer for products where being wrong is expensive — securities exchanges, fintech workflows, ticketing, and operations software that has to keep working with no signal.',
+    phone: '+63 919 067 6411',
+    phoneHref: 'tel:+639190676411',
     email: 'dustled0@gmail.com',
-    location: 'Cebu City, Philippines',
-    yearsExperience: 15,
-    availableForWork: true,
-    availabilityStatus: 'Available for Freelance',
-    calendlyUrl: 'https://calendly.com/dustled0',
+    location: 'Cebu, Philippines',
+    timezone: 'GMT+8',
+    yearsExperience: 14,
+    availability: 'Open to remote & hybrid roles',
+    resumePath: 'assets/dustine-lee-dequito-resume.pdf',
     socialLinks: {
       github: 'https://github.com/dustled0',
-      linkedin: 'https://www.linkedin.com/in/dustine-lee-dequito/'
+      linkedin: 'https://www.linkedin.com/in/dustine-lee-dequito/',
     },
-    trustBadges: [
-      { label: 'NDA Available', icon: 'fas fa-shield-alt', tooltip: 'Happy to sign NDAs for confidential projects' },
-      { label: '100% Job Success', icon: 'fas fa-check-circle', tooltip: 'Proven track record of successful deliveries' },
-      { label: '15+ Years Experience', icon: 'fas fa-award', tooltip: 'Over 15 years in web development' },
-    ],
-    lastProjectDate: '2025-01-15',  // UPDATE with your last completed project date
   },
-  profile: `Experienced Web Developer with 15 years of expertise in building dynamic and responsive web applications. Proficient in modern frontend frameworks including Angular and React JS, with strong skills in DAML for blockchain-based applications. Adept at creating user-centric designs using SCSS and Bootstrap, while also leveraging PHP and WordPress for backend development.`,
-  skills: [
-    { name: 'Angular', level: 95, category: 'frontend' },
-    { name: 'React JS', level: 90, category: 'frontend' },
-    { name: 'JavaScript', level: 95, category: 'frontend' },
-    { name: 'TypeScript', level: 90, category: 'frontend' },
-    { name: 'SCSS/CSS', level: 95, category: 'frontend' },
-    { name: 'Bootstrap', level: 90, category: 'frontend' },
-    { name: 'HTML5', level: 95, category: 'frontend' },
-    { name: 'DAML', level: 85, category: 'backend' },
-    { name: 'PHP', level: 85, category: 'backend' },
-    { name: 'WordPress', level: 85, category: 'backend' },
-    { name: 'MySQL', level: 80, category: 'backend' },
-    { name: 'Git', level: 90, category: 'tools' },
-    { name: 'npm/Node.js', level: 85, category: 'tools' },
-    { name: 'REST APIs', level: 90, category: 'tools' },
-    { name: 'Responsive Design', level: 95, category: 'other' },
-    { name: 'Agile/Scrum', level: 85, category: 'other' }
+
+  nav: [
+    { id: 'work', label: 'Work' },
+    { id: 'experience', label: 'Experience' },
+    { id: 'skills', label: 'Skills' },
+    { id: 'about', label: 'About' },
+    { id: 'contact', label: 'Contact' },
   ],
+
+  profile: `Senior Frontend Engineer and UI Tech Lead with 14+ years shipping production web and mobile products for clients in fintech, capital markets, enterprise software, live events and retail operations. Deep in React, Next.js, Angular and TypeScript, with end-to-end ownership from reusable UI architecture and design-system patterns through PostgreSQL back ends, CI/CD and automated testing. Led a UI team of 4 on a US fintech product, cut manual QA effort by 40% through test automation, and trained 5 engineers on DAML smart contracts.`,
+
+  heroMetrics: [
+    { value: '14+', label: 'years shipping production software' },
+    { value: '4', label: 'engineers led on a US fintech product' },
+    { value: '40%', label: 'manual QA effort removed' },
+    { value: '1,100+', label: 'automated tests in current suite' },
+  ],
+
+  heroCard: [
+    { label: 'Base', value: 'Cebu, Philippines' },
+    { label: 'Timezone', value: 'GMT+8' },
+    { label: 'Now', value: 'Freelance · TypeScript' },
+    { label: 'Focus', value: 'React · Angular · TypeScript' },
+    { label: 'Status', value: 'Open to remote & hybrid' },
+  ],
+
+  work: [
+    {
+      index: '01',
+      title: 'Offline-first operations suite for a fuel & water distributor',
+      kicker: 'Freelance · Product engineering',
+      period: 'Aug 2026 — Present',
+      featured: true,
+      summary:
+        'Three connected apps that replace paper logbooks and spreadsheets for a refilling station serving hundreds of customers and up to 50 delivery stops a day — so the owner closes each month with balances, container counts and payroll inputs straight out of the system.',
+      points: [
+        'Architected an offline-first Expo / React Native rider app with local SQLite, an outbox sync queue, UUIDv7 IDs and idempotent server writes — riders capture deliveries, collections, camera and GPS proof of delivery with no signal.',
+        'Designed the PostgreSQL / Supabase back end across 50 SQL migrations: trigger-enforced append-only ledgers, row-level security, security-definer RPCs and void-only corrections, so every customer balance stays auditable.',
+        'Built a phone-first React + Vite + Tailwind PWA for the LPG and honesty stores with role-based owner/staff flows, daily cash reconciliation and one-click monthly Excel reporting.',
+        'Shipped a zero-build HTML/JS POS PWA first as the lowest-risk release, then evolved its workflows into the typed React stack — backed by 1,100+ Vitest tests that run the real migrations through PGlite.',
+      ],
+      metrics: [
+        { value: '3', label: 'apps, one data model' },
+        { value: '50', label: 'SQL migrations' },
+        { value: '1,100+', label: 'automated tests' },
+      ],
+      stack: ['React Native', 'Expo', 'TypeScript', 'Supabase', 'PostgreSQL', 'Vite', 'Tailwind'],
+    },
+    {
+      index: '02',
+      title: 'Ticketing and public site for a regional music competition',
+      kicker: 'Freelance · Senior frontend',
+      period: 'Apr 2026 — Jul 2026',
+      featured: true,
+      summary:
+        'The public face and the full ticketing journey for UNFILTERED — 19 routes and 87 reusable components delivered in four months on Next.js 16, React 19, TypeScript and Tailwind CSS v4.',
+      points: [
+        'Engineered the end-to-end ticketing flow: interactive seat map, timed seat-hold locks, cart, checkout, VAT breakdown, payment-partner hand-off and confirmation ticket — all driven by one shared state provider.',
+        'Built the “Hear Them” audio experience with wavesurfer.js waveform players, a radio-style mini player and a coordinator that keeps a single track playing across pages.',
+        'Created a reusable motion layer (scroll reveal, parallax, count-up, scroll progress) and shared section primitives that keep all 19 routes visually consistent.',
+        'Turned a locked wireframe brief into written specs before coding, then covered the UI with 120+ Vitest and React Testing Library test files.',
+      ],
+      metrics: [
+        { value: '19', label: 'routes shipped' },
+        { value: '87', label: 'reusable components' },
+        { value: '120+', label: 'test files' },
+      ],
+      stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind v4', 'wavesurfer.js', 'Vitest'],
+    },
+    {
+      index: '03',
+      title: 'UI platform for a US fintech product',
+      kicker: 'Accenture · UI team lead',
+      period: 'Mar 2023 — Jan 2026',
+      featured: true,
+      summary:
+        'Led a UI team of 4 on a US fintech product, owning the component architecture that every critical money-moving workflow is built from.',
+      points: [
+        'Led and coached 4 developers on Angular, RxJS, HTML and SCSS, running standards-based code reviews with GitHub Copilot-assisted checks.',
+        'Architected a library of reusable, design-aligned Angular components that enforced UI consistency and design-to-code fidelity across critical journeys.',
+        'Delivered full-stack features end to end, pairing UI work with API integration and AWS serverless CI/CD (Lambda, CloudFormation, CodeBuild, CodeCommit).',
+        'Defined the Jest strategy for shared UI and made unit tests part of the team definition of done, so regression prevention became a habit rather than a release-week scramble.',
+      ],
+      metrics: [
+        { value: '4', label: 'engineers led' },
+        { value: '3 yrs', label: 'on one product' },
+        { value: 'AWS', label: 'serverless CI/CD' },
+      ],
+      stack: ['Angular', 'TypeScript', 'RxJS', 'SCSS', 'Jest', 'AWS Lambda'],
+    },
+    {
+      index: '04',
+      title: 'Offline-first ledger — open-source demo',
+      kicker: 'Open source · Local-first architecture',
+      period: 'Ongoing',
+      summary:
+        'A local-first customer ledger that keeps working with no signal: changes save on the device, queue in an outbox, and sync in order when the network returns.',
+      points: [
+        'Made retries safe with client-generated UUIDv7 IDs as idempotency keys, so a lost server reply never creates a double entry.',
+        'Balances use an append-only ledger with void entries and integer centavos — no floating-point drift, no destructive edits.',
+        '32 Vitest + React Testing Library tests and a GitHub Actions pipeline that type-checks, tests, builds and deploys. The suite caught and fixed a bug that dropped entries added mid-sync.',
+      ],
+      metrics: [
+        { value: '32', label: 'tests, CI-gated' },
+        { value: '0', label: 'double entries on retry' },
+      ],
+      stack: ['React 19', 'TypeScript', 'Vite', 'Vitest', 'GitHub Actions'],
+      links: [
+        { label: 'Live demo', href: 'https://dustled0.github.io/offline-first-ledger/' },
+        { label: 'Source', href: 'https://github.com/dustled0/offline-first-ledger' },
+      ],
+    },
+  ],
+
   experience: [
     {
-      company: 'Accenture Inc.',
-      position: 'Advanced App Engineering Specialist',
-      location: 'Cebu City, Philippines',
-      startDate: 'Apr 2015',
-      endDate: 'Present',
-      responsibilities: [
-        'Develop and maintain enterprise-level web applications using Angular and React',
-        'Implement blockchain solutions using DAML for secure transaction processing',
-        'Collaborate with cross-functional teams to deliver high-quality software solutions',
-        'Mentor junior developers and conduct code reviews to ensure best practices',
-        'Optimize application performance and ensure scalability for large user bases'
-      ]
+      period: 'Aug 2026 — Present',
+      role: 'Freelance Full-Stack Engineer (TypeScript)',
+      org: 'Blue Vapor',
+      context: 'Water & LPG refilling operations',
+      location: 'Cebu, Philippines',
+      current: true,
+      bullets: [
+        'Own end-to-end delivery of a three-app operations suite replacing paper logbooks and spreadsheets for a station with up to 50 delivery stops a day.',
+        'Offline-first Expo / React Native rider app with local SQLite, an outbox sync queue, UUIDv7 IDs and idempotent server writes.',
+        'PostgreSQL / Supabase back end across 50 migrations: append-only ledgers, row-level security and security-definer RPCs.',
+        'React + Vite + Tailwind PWA with owner/staff roles, cash reconciliation and monthly Excel reporting; 1,100+ automated tests plus deploy and restore runbooks.',
+      ],
+      stack: ['React Native', 'Expo', 'TypeScript', 'Supabase', 'PostgreSQL', 'Vite', 'Tailwind'],
     },
     {
-      company: 'RipeConcept',
-      position: 'Front End Developer',
-      location: 'Cebu City, Philippines',
-      startDate: 'Feb 2013',
-      endDate: 'Jul 2015',
-      responsibilities: [
-        'Built responsive and interactive web applications using Angular and modern JavaScript',
-        'Developed custom WordPress themes and plugins for client websites',
-        'Implemented pixel-perfect designs using SCSS and Bootstrap frameworks',
-        'Integrated RESTful APIs and third-party services',
-        'Collaborated with designers and backend developers to deliver complete solutions'
-      ]
+      period: 'Apr 2026 — Jul 2026',
+      role: 'Freelance Senior Frontend Engineer',
+      org: 'YUME-UNFILTERED Music Competition',
+      context: 'Live events & ticketing',
+      location: 'Remote',
+      bullets: [
+        'Led the frontend build of the public competition site: 19 routes and 87 reusable components in 4 months on Next.js 16, React 19, TypeScript and Tailwind v4.',
+        'Owned the ticketing journey — seat map, timed holds, cart, checkout, VAT, payment hand-off and confirmation — on one shared state provider.',
+        'Built the audio experience (wavesurfer.js waveforms, persistent mini player) and a reusable motion layer used across every route.',
+        'Wrote specs from a locked wireframe brief before coding, and covered the UI with 120+ test files.',
+      ],
+      stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind v4', 'Vitest'],
     },
     {
-      company: 'Smooth Dezigns',
-      position: 'Web Developer',
-      location: 'Cebu City, Philippines',
-      startDate: 'Jan 2012',
-      endDate: 'Jan 2013',
-      responsibilities: [
-        'Developed and maintained websites using PHP, WordPress, and JavaScript',
-        'Created responsive layouts using CSS3 and Bootstrap',
-        'Managed MySQL databases and optimized queries for performance',
-        'Handled client communications and project requirements gathering',
-        'Provided ongoing maintenance and support for deployed applications'
-      ]
-    }
+      period: 'Mar 2023 — Jan 2026',
+      role: 'Full Stack Developer & UI Team Lead',
+      org: 'US-based financial technology company',
+      context: 'Via Accenture · Fintech',
+      location: 'Cebu, Philippines',
+      bullets: [
+        'Led a UI team of 4 developers, coaching on Angular, RxJS, HTML and SCSS and running standards-based code reviews.',
+        'Architected reusable, design-aligned Angular components for production financial workflows, enforcing design-to-code fidelity.',
+        'Delivered full-stack features end to end with API integration and AWS serverless CI/CD (Lambda, CloudFormation, CodeBuild, CodeCommit).',
+        'Defined the Jest strategy for shared UI and made unit tests part of the definition of done.',
+        'Introduced Gen AI and prompt-engineering practices for implementation, defect analysis, test writing and reviews.',
+      ],
+      stack: ['Angular', 'TypeScript', 'RxJS', 'SCSS', 'Jest', 'AWS'],
+    },
+    {
+      period: 'Jul 2020 — Feb 2023',
+      role: 'Frontend Developer & DAML Developer',
+      org: 'Global financial services company',
+      context: 'Via Accenture · Hong Kong · Capital markets',
+      location: 'Hong Kong (remote)',
+      bullets: [
+        'Built enterprise-grade React + TypeScript patterns with Material UI, Redux Toolkit and Axios for securities exchange journeys under institutional UX constraints.',
+        'Designed and shipped production DAML smart contracts with full API test coverage, bridging ledger logic and the React exchange UI.',
+        'Trained 5 engineers in DAML smart-contract development, raising the engagement’s distributed-ledger capability.',
+        'Engineered Cucumber + Selenium suites that cut manual QA effort by 40%, with Jest and structured code reviews as quality gates.',
+        'Monitored and supported releases through Azure DevOps Pipelines in an Agile Scrum model.',
+      ],
+      stack: ['React', 'TypeScript', 'Material UI', 'Redux Toolkit', 'DAML', 'Cucumber', 'Selenium'],
+    },
+    {
+      period: 'Oct 2019 — Jun 2020',
+      role: 'Frontend Developer',
+      org: 'Singapore-based software solutions company',
+      context: 'Via Accenture · earlier stint Oct 2015 — Feb 2016',
+      location: 'Cebu, Philippines',
+      bullets: [
+        'Architected responsive Angular applications with consistent HTML/CSS structure, integrating with backend services to deliver features end to end.',
+        'Owned unit-test plans and multi-platform QA, using Jenkins to monitor deployments and diagnose pipeline failures.',
+      ],
+      stack: ['Angular', 'HTML', 'CSS', 'Jenkins'],
+    },
+    {
+      period: 'Feb 2016 — Oct 2019',
+      role: 'Mobile Developer',
+      org: 'Philippines delivery network',
+      context: 'Via Accenture · Logistics',
+      location: 'Cebu, Philippines',
+      bullets: [
+        'Led UI development for 2 production mobile apps serving thousands of daily users, with shared HTML5, JavaScript, CSS and jQuery patterns.',
+        'Set team standards for code quality, UI consistency and cross-browser compatibility — lightweight UI governance for the delivery workstream.',
+      ],
+      stack: ['HTML5', 'JavaScript', 'CSS', 'jQuery'],
+    },
+    {
+      period: 'Jan 2012 — Jul 2015',
+      role: 'Junior Web Developer',
+      org: 'RIPE Concept (US) & Smooth Dezigns (Australia)',
+      context: 'Website & design agencies',
+      location: 'Cebu, Philippines',
+      bullets: [
+        'Delivered 30+ responsive websites for US and Australian agency clients using custom HTML5, CSS and jQuery.',
+      ],
+      stack: ['HTML5', 'CSS', 'jQuery'],
+    },
   ],
-  projects: [
+
+  skills: [
     {
-      name: 'Enterprise Resource Planning System',
-      description: 'Large-scale Angular application for managing company resources, inventory, and personnel.',
-      technologies: ['Angular', 'TypeScript', 'SCSS', 'REST API'],
-      company: 'Accenture Inc.',
-      icon: 'fas fa-chart-line',
-      screenshot: 'assets/projects/erp-system.png'
+      title: 'Frontend & UI systems',
+      note: 'The layer I am hired for',
+      items: [
+        'React 19',
+        'Next.js (App Router)',
+        'Angular',
+        'React Native / Expo',
+        'Redux Toolkit',
+        'RxJS',
+        'TypeScript',
+        'Tailwind CSS',
+        'Material UI',
+        'SCSS',
+        'Design systems',
+        'Design-to-code fidelity',
+      ],
     },
     {
-      name: 'Blockchain Transaction Platform',
-      description: 'DAML-based platform for secure and transparent financial transactions.',
-      technologies: ['DAML', 'React', 'TypeScript', 'Blockchain'],
-      company: 'Accenture Inc.',
-      icon: 'fas fa-link',
-      screenshot: 'assets/projects/blockchain-platform.png'
+      title: 'Full-stack & data',
+      note: 'Where the frontend meets truth',
+      items: [
+        'Supabase',
+        'PostgreSQL',
+        'Row-level security',
+        'Security-definer RPCs',
+        'SQL migrations',
+        'PL/pgSQL',
+        'Offline-first sync',
+        'SQLite outbox',
+        'PWAs & service workers',
+        'REST APIs (Axios)',
+        'Excel reporting (SheetJS)',
+      ],
     },
     {
-      name: 'E-Commerce Platform',
-      description: 'Full-featured online shopping platform with payment integration.',
-      technologies: ['Angular', 'PHP', 'MySQL', 'Bootstrap'],
-      company: 'RipeConcept',
-      icon: 'fas fa-shopping-cart',
-      screenshot: 'assets/projects/ecommerce-platform.png'
+      title: 'Cloud & delivery',
+      note: 'Shipping, not just merging',
+      items: [
+        'AWS Lambda',
+        'CloudFormation',
+        'CodeBuild / CodeCommit',
+        'Azure DevOps',
+        'Jenkins',
+        'GitLab',
+        'GitHub Actions',
+        'Cloudflare Pages',
+      ],
     },
     {
-      name: 'Real Estate Listing Portal',
-      description: 'Property listing and search application with advanced filtering.',
-      technologies: ['React', 'Node.js', 'MongoDB', 'SCSS'],
-      company: 'RipeConcept',
-      icon: 'fas fa-home',
-      screenshot: 'assets/projects/real-estate-portal.png'
+      title: 'Testing & quality',
+      note: 'How regressions stop',
+      items: [
+        'Vitest',
+        'Jest',
+        'React Testing Library',
+        'Cucumber',
+        'Selenium',
+        'Browser E2E',
+        'PGlite integration tests',
+        'Code review standards',
+      ],
     },
     {
-      name: 'Corporate Website Portfolio',
-      description: 'Collection of custom WordPress sites for various business clients.',
-      technologies: ['WordPress', 'PHP', 'JavaScript', 'CSS'],
-      company: 'Smooth Dezigns',
-      icon: 'fas fa-globe',
-      screenshot: 'assets/projects/corporate-websites.png'
+      title: 'Leadership & domain',
+      note: 'Beyond the ticket queue',
+      items: [
+        'UI team lead',
+        'Developer coaching',
+        'Spec-driven design',
+        'Agile Scrum',
+        'JIRA / Confluence',
+        'Stakeholder communication',
+        'Gen AI & prompt engineering',
+        'DAML smart contracts',
+        'Fintech & securities exchanges',
+      ],
     },
-    {
-      name: 'Content Management System',
-      description: 'Custom CMS solution for managing dynamic website content.',
-      technologies: ['PHP', 'MySQL', 'JavaScript', 'Bootstrap'],
-      company: 'Smooth Dezigns',
-      icon: 'fas fa-database',
-      screenshot: 'assets/projects/cms-system.png'
-    }
   ],
+
+  coreStack: [
+    'TypeScript',
+    'React',
+    'Next.js',
+    'Angular',
+    'React Native',
+    'PostgreSQL',
+    'Supabase',
+    'Tailwind',
+    'Vitest',
+    'AWS',
+  ],
+
+  principles: [
+    {
+      title: 'Spec before code',
+      body: 'Locked wireframes and vague invariants become written specs, so design intent survives the first sprint and review arguments get short.',
+    },
+    {
+      title: 'Tests are the definition of done',
+      body: '1,100+ tests on the current suite, PGlite running the real migrations in-process, and CI that type-checks, tests and builds before anything deploys.',
+    },
+    {
+      title: 'The boring path wins',
+      body: 'Zero-build POS first, typed React second. Append-only ledgers and void-only corrections instead of destructive edits. Lowest-risk release, every time.',
+    },
+  ],
+
   education: {
-    degree: 'Bachelor of Science in Information Technology',
-    school: 'University of Cebu',
-    location: 'Cebu City, Philippines',
-    startYear: 2006,
-    endYear: 2010
+    degree: 'B.S. Information Technology',
+    school: 'University of Cebu — Banilad Campus',
+    location: 'Cebu, Philippines',
+    years: '2006 — 2010',
   },
-  testimonials: [
-    {
-      name: 'Sarah Chen',
-      position: 'Senior Project Manager',
-      company: 'Accenture Inc.',
-      quote: 'Dustine is an exceptional developer who consistently delivers high-quality work. His expertise in Angular and React has been invaluable to our team. He\'s not just technically skilled but also a great mentor to junior developers.'
-    },
-    {
-      name: 'Michael Rodriguez',
-      position: 'Tech Lead',
-      company: 'Accenture Inc.',
-      quote: 'Working with Dustine has been a pleasure. His attention to detail and ability to solve complex problems make him stand out. He\'s always up-to-date with the latest technologies and best practices.'
-    },
-    {
-      name: 'Jennifer Santos',
-      position: 'CEO',
-      company: 'RipeConcept',
-      quote: 'Dustine was instrumental in building our e-commerce platform. His frontend expertise and dedication to creating pixel-perfect designs exceeded our expectations. Highly recommended!'
-    }
-  ],
-  certifications: [
-    {
-      name: 'Angular Developer Certification',
-      issuer: 'Google',
-      date: 'Jan 2023',
-      credentialId: 'ANG-2023-001',
-      icon: 'fab fa-angular'
-    },
-    {
-      name: 'AWS Certified Cloud Practitioner',
-      issuer: 'Amazon Web Services',
-      date: 'Mar 2022',
-      credentialId: 'AWS-CCP-2022',
-      icon: 'fab fa-aws'
-    },
-    {
-      name: 'Professional Scrum Master I',
-      issuer: 'Scrum.org',
-      date: 'Sep 2021',
-      credentialId: 'PSM-I-2021',
-      icon: 'fas fa-tasks'
-    },
-    {
-      name: 'React Developer Certificate',
-      issuer: 'Meta',
-      date: 'Jun 2021',
-      credentialId: 'META-REACT-2021',
-      icon: 'fab fa-react'
-    }
-  ],
-  blogPosts: [
-    {
-      title: 'Building Scalable Angular Applications: Best Practices',
-      excerpt: 'Learn the essential patterns and practices for building enterprise-grade Angular applications that scale.',
-      date: 'Dec 2024',
-      url: '#',
-      tags: ['Angular', 'Architecture', 'Best Practices'],
-      readingTime: '8 min read',
-      codeSnippet: {
-        language: 'typescript',
-        code: `@Component({
-  selector: 'app-lazy-module',
-  standalone: true,
-  imports: [CommonModule]
-})
-export class LazyComponent {}`
-      }
-    },
-    {
-      title: 'Modern CSS Techniques Every Developer Should Know',
-      excerpt: 'Explore modern CSS features like Grid, Container Queries, and CSS Variables that will level up your styling game.',
-      date: 'Nov 2024',
-      url: '#',
-      tags: ['CSS', 'Frontend', 'Web Design'],
-      readingTime: '6 min read',
-      codeSnippet: {
-        language: 'css',
-        code: `.container {
-  display: grid;
-  grid-template-columns: 
-    repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
-}`
-      }
-    },
-    {
-      title: 'Introduction to DAML for Blockchain Development',
-      excerpt: 'A beginner-friendly guide to DAML and how it simplifies building blockchain-based applications.',
-      date: 'Oct 2024',
-      url: '#',
-      tags: ['DAML', 'Blockchain', 'Smart Contracts'],
-      readingTime: '10 min read'
-    },
-    {
-      title: 'React vs Angular: Choosing the Right Framework in 2024',
-      excerpt: 'An in-depth comparison of React and Angular to help you make the best choice for your next project.',
-      date: 'Sep 2024',
-      url: '#',
-      tags: ['React', 'Angular', 'Comparison'],
-      readingTime: '12 min read'
-    },
-    {
-      title: 'Optimizing Web Performance: A Practical Guide',
-      excerpt: 'Discover techniques to improve your website\'s performance scores and provide a better user experience.',
-      date: 'Aug 2024',
-      url: '#',
-      tags: ['Performance', 'Optimization', 'Core Web Vitals'],
-      readingTime: '7 min read',
-      codeSnippet: {
-        language: 'javascript',
-        code: `// Lazy load images
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.src = entry.target.dataset.src;
-      }
-    });
-  }
-);`
-      }
-    }
-  ],
-  statistics: [
-    {
-      value: 15,
-      label: 'Years Experience',
-      suffix: '+',
-      icon: 'fas fa-briefcase'
-    },
-    {
-      value: 50,
-      label: 'Projects Completed',
-      suffix: '+',
-      icon: 'fas fa-project-diagram'
-    },
-    {
-      value: 20,
-      label: 'Happy Clients',
-      suffix: '+',
-      icon: 'fas fa-smile'
-    },
-    {
-      value: 100,
-      label: 'Code Reviews',
-      suffix: '+',
-      icon: 'fas fa-code'
-    }
-  ],
-  clients: [
-    {
-      name: 'Accenture Inc.',
-      icon: 'fas fa-greater-than',
-      url: 'https://www.accenture.com'
-    },
-    {
-      name: 'RipeConcept',
-      icon: 'fas fa-lightbulb',
-      url: 'https://ripeconcepts.com/'
-    },
-    {
-      name: 'Smooth Dezigns',
-      icon: 'fas fa-palette',
-      url: '#'
-    }
-  ],
-  caseStudies: [
-    {
-      title: 'Enterprise Dashboard Modernization',
-      client: 'Accenture Inc.',
-      industry: 'Technology Consulting',
-      duration: '6 months',
-      problem: 'Legacy dashboard system was slow, difficult to maintain, and lacked modern UX features. Users complained about poor performance and outdated interface.',
-      solution: 'Complete redesign and rebuild using Angular 17 with modern component architecture. Implemented lazy loading, virtual scrolling for large datasets, and a responsive design system.',
-      results: [
-        'Reduced page load time by 60%',
-        'Improved user satisfaction scores by 45%',
-        'Decreased maintenance time by 40%',
-        'Enabled mobile access for 500+ field employees'
-      ],
-      technologies: ['Angular', 'TypeScript', 'SCSS', 'REST APIs', 'Material UI'],
-      metrics: [
-        { label: 'Load Time', value: '1.2s', improvement: '-60%' },
-        { label: 'User Satisfaction', value: '4.5/5', improvement: '+45%' },
-        { label: 'Mobile Users', value: '500+', improvement: 'New' }
-      ],
-      testimonial: {
-        quote: 'The new dashboard transformed how our team works. It\'s faster, more intuitive, and our field staff can finally access it on their phones.',
-        author: 'Project Manager',
-        position: 'Accenture Inc.'
-      }
-    }
-  ],
-  services: [
-    {
-      name: 'Frontend Development',
-      description: 'Modern, responsive web applications built with Angular or React. Focus on performance, accessibility, and maintainable code.',
-      icon: 'fas fa-code',
-      features: [
-        'Single Page Applications (SPA)',
-        'Responsive & Mobile-First Design',
-        'Performance Optimization',
-        'Accessibility (WCAG) Compliance',
-        'Component Libraries & Design Systems'
-      ],
-      price: {
-        amount: 15,
-        unit: 'hour',
-        note: 'Flexible project-based pricing available'
-      }
-    },
-    {
-      name: 'UI/UX Implementation',
-      description: 'Pixel-perfect implementation of designs from Figma, Adobe XD, or Sketch. Bringing your vision to life with clean code.',
-      icon: 'fas fa-paint-brush',
-      features: [
-        'Figma/XD to Code',
-        'Interactive Prototypes',
-        'Animation & Micro-interactions',
-        'Cross-browser Compatibility',
-        'Design System Integration'
-      ],
-      price: {
-        amount: 15,
-        unit: 'hour'
-      }
-    },
-    {
-      name: 'Code Review & Consulting',
-      description: 'Expert review of your frontend codebase. Identify performance issues, security concerns, and improvement opportunities.',
-      icon: 'fas fa-search-plus',
-      features: [
-        'Architecture Review',
-        'Performance Audit',
-        'Security Assessment',
-        'Best Practices Recommendations',
-        'Refactoring Guidance'
-      ],
-      price: {
-        amount: 100,
-        unit: 'project',
-        note: 'Starting price for initial assessment'
-      }
-    }
-  ]
 };

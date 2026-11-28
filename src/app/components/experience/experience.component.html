@@ -1,63 +1,52 @@
-<section id="experience" class="section section--alt" aria-labelledby="experience-title">
-  <div class="container">
-    <h2 id="experience-title" class="section__title" appScrollReveal>Work Experience</h2>
-    <p class="section__subtitle" appScrollReveal [delay]="50">Click on any position to see details</p>
+<section class="section" id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-index">02 — Experience</span>
+      <div>
+        <h2 class="section-title">Fourteen years, <em>seven</em> teams, one thread.</h2>
+        <p class="section-sub">
+          Agency delivery for global clients, in-house product leadership, then independent
+          full-stack work. The thread: complex frontends that other people have to maintain.
+        </p>
+      </div>
+    </div>
 
-    <div class="timeline" role="list" aria-label="Work experience timeline">
-      @for (exp of experiences; track exp.company; let i = $index; let isOdd = $odd) {
-        <article 
-          class="timeline__item" 
-          role="listitem" 
-          [class.timeline__item--right]="isOdd" 
-          [class.timeline__item--expanded]="isExpanded(i)"
-          appScrollReveal 
-          [animation]="isOdd ? 'fade-right' : 'fade-left'" 
-          [delay]="i * 150">
-          
-          <button 
-            class="timeline__dot" 
-            (click)="toggleExpand(i)"
-            [attr.aria-expanded]="isExpanded(i)"
-            [attr.aria-label]="'Toggle details for ' + exp.position + ' at ' + exp.company">
-            <i class="fas" [class.fa-plus]="!isExpanded(i)" [class.fa-minus]="isExpanded(i)" aria-hidden="true"></i>
-          </button>
-          
-          <div class="timeline__content" (click)="toggleExpand(i)">
-            <div class="timeline__header">
-              <h3 class="timeline__position">{{ exp.position }}</h3>
-              <span class="timeline__company">
-                <i class="fas fa-building" aria-hidden="true"></i>
-                {{ exp.company }}
-              </span>
+    <div class="jobs">
+      @for (job of jobs; track job.period; let i = $index) {
+        <article class="job" appReveal [attr.data-index]="i">
+          <div class="job__aside">
+            <span class="job__period">{{ job.period }}</span>
+            <span class="job__place">{{ job.location }}</span>
+            @if (job.current) {
+              <span class="job__now"><span class="dot" aria-hidden="true"></span>Current</span>
+            }
+          </div>
+
+          <div class="job__main">
+            <h3 class="job__role">{{ job.role }}</h3>
+            <p class="job__org">
+              {{ job.org }}
+              <span class="job__context">{{ job.context }}</span>
+            </p>
+
+            <ul class="job__bullets">
+              @for (bullet of job.bullets; track $index) {
+                <li>{{ bullet }}</li>
+              }
+            </ul>
+
+            <div class="tag-row job__stack">
+              @for (tech of job.stack; track tech) {
+                <span class="tag">{{ tech }}</span>
+              }
             </div>
-            <div class="timeline__meta">
-              <span class="timeline__date">
-                <i class="fas fa-calendar-alt" aria-hidden="true"></i>
-                <span class="sr-only">Duration:</span>
-                {{ exp.startDate }} - {{ exp.endDate }}
-              </span>
-              <span class="timeline__location">
-                <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-                <span class="sr-only">Location:</span>
-                {{ exp.location }}
-              </span>
-            </div>
-            
-            <div class="timeline__details" [class.timeline__details--visible]="isExpanded(i)">
-              <ul class="timeline__responsibilities" aria-label="Key responsibilities">
-                @for (resp of exp.responsibilities; track resp) {
-                  <li>{{ resp }}</li>
-                }
-              </ul>
-            </div>
-            
-            <button class="timeline__toggle" (click)="toggleExpand(i); $event.stopPropagation()">
-              <span>{{ isExpanded(i) ? 'Show less' : 'Show details' }}</span>
-              <i class="fas" [class.fa-chevron-up]="isExpanded(i)" [class.fa-chevron-down]="!isExpanded(i)" aria-hidden="true"></i>
-            </button>
           </div>
         </article>
       }
     </div>
+
+    <p class="footnote jobs__note">
+      Full timeline back to January 2012 · client names withheld under NDA, verifiable in interview.
+    </p>
   </div>
 </section>

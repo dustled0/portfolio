@@ -1,18 +1,15 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { RESUME_DATA } from '../../data/resume-data';
-import { ScrollRevealDirective } from '../../directives/scroll-reveal.directive';
-import { GithubStatsComponent } from '../github-stats/github-stats.component';
+import { RevealDirective } from '../../shared/reveal.directive';
 
 @Component({
   selector: 'app-about',
   standalone: true,
-  imports: [CommonModule, ScrollRevealDirective, GithubStatsComponent],
+  imports: [RevealDirective],
   templateUrl: './about.component.html',
-  styleUrl: './about.component.scss'
+  styleUrl: './about.component.scss',
 })
 export class AboutComponent {
-  profile = RESUME_DATA.profile;
-  personalInfo = RESUME_DATA.personalInfo;
-  githubUsername = 'dustled0';
+  readonly data = RESUME_DATA;
+  readonly info = RESUME_DATA.personalInfo;
 }

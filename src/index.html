@@ -2,125 +2,80 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Dustine Lee A. Dequito | Advanced App Engineering Specialist</title>
+  <title>Dustine Lee A. Dequito — Senior Frontend Engineer & UI Tech Lead</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portfolio of Dustine Lee A. Dequito - Advanced App Engineering Specialist with 15+ years of experience in Angular, React, and web development.">
-  <meta name="keywords" content="Dustine Dequito, Web Developer, Angular Developer, React Developer, Frontend Developer, Philippines">
+  <meta name="description" content="Dustine Lee A. Dequito — Senior Frontend Engineer and UI Tech Lead in Cebu, Philippines. 14+ years shipping React, Angular and TypeScript products for fintech, capital markets and live events. Open to remote and hybrid roles.">
+  <meta name="keywords" content="Dustine Dequito, senior frontend engineer, UI tech lead, React developer, Angular developer, TypeScript, Next.js, React Native, Cebu, Philippines, remote">
   <meta name="author" content="Dustine Lee A. Dequito">
+  <meta name="theme-color" content="#fbf8f1">
 
-  <!-- Open Graph Meta Tags -->
-  <meta property="og:title" content="Dustine Lee A. Dequito | Advanced App Engineering Specialist">
-  <meta property="og:description" content="Portfolio of Dustine Lee A. Dequito - Advanced App Engineering Specialist with 15+ years of experience in Angular, React, and web development.">
-  <meta property="og:type" content="website">
+  <!-- Open Graph -->
+  <meta property="og:title" content="Dustine Lee A. Dequito — Senior Frontend Engineer & UI Tech Lead">
+  <meta property="og:description" content="14+ years building fintech, capital-markets and live-event frontends. React, Angular, TypeScript, PostgreSQL. Cebu, PH — open to remote.">
+  <meta property="og:type" content="profile">
   <meta property="og:url" content="https://dustled0.github.io/portfolio/">
-  <meta property="og:image" content="https://dustled0.github.io/portfolio/assets/og-image.png">
   <meta property="og:locale" content="en_US">
-  <meta property="og:site_name" content="Dustine Dequito Portfolio">
-
-  <!-- Twitter Card Meta Tags -->
+  <meta property="og:site_name" content="Dustine Dequito">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Dustine Lee A. Dequito | Advanced App Engineering Specialist">
-  <meta name="twitter:description" content="Portfolio of Dustine Lee A. Dequito - Advanced App Engineering Specialist with 15+ years of experience in Angular, React, and web development.">
-  <meta name="twitter:image" content="https://dustled0.github.io/portfolio/assets/og-image.png">
+  <meta name="twitter:title" content="Dustine Lee A. Dequito — Senior Frontend Engineer & UI Tech Lead">
+  <meta name="twitter:description" content="14+ years building fintech, capital-markets and live-event frontends. React, Angular, TypeScript, PostgreSQL. Cebu, PH — open to remote.">
 
-  <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Dustine Lee A. Dequito",
-    "jobTitle": "Advanced App Engineering Specialist",
+    "jobTitle": "Senior Frontend Engineer / UI Tech Lead",
     "url": "https://dustled0.github.io/portfolio/",
-    "email": "dustled0@gmail.com",
-    "telephone": "+(63) 0919 0676 411",
+    "email": "mailto:dustled0@gmail.com",
+    "telephone": "+63 919 067 6411",
     "address": {
       "@type": "PostalAddress",
-      "addressLocality": "Cebu City",
-      "addressCountry": "Philippines"
+      "addressLocality": "Cebu",
+      "addressCountry": "PH"
     },
     "alumniOf": {
       "@type": "CollegeOrUniversity",
-      "name": "University of Cebu"
+      "name": "University of Cebu - Banilad Campus"
     },
-    "worksFor": {
-      "@type": "Organization",
-      "name": "Accenture Inc."
-    },
-    "knowsAbout": ["Angular", "React", "TypeScript", "JavaScript", "SCSS", "PHP", "WordPress", "DAML", "Web Development"],
-    "sameAs": []
+    "knowsAbout": ["React", "Next.js", "Angular", "TypeScript", "React Native", "PostgreSQL", "Supabase", "Design systems", "DAML"],
+    "sameAs": [
+      "https://github.com/dustled0",
+      "https://www.linkedin.com/in/dustine-lee-dequito/"
+    ]
   }
   </script>
 
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="manifest" href="manifest.webmanifest">
-  <meta name="theme-color" content="#1E3A5F">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Dustine Portfolio">
   <link rel="apple-touch-icon" href="assets/icons/icon-152x152.png">
+  <link rel="manifest" href="manifest.webmanifest">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
   <style>
-    .app-loading {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: linear-gradient(135deg, #1E3A5F 0%, #2C5282 50%, #4299E1 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      z-index: 9999;
-      transition: opacity 0.5s ease, visibility 0.5s ease;
+    html { background: #fbf8f1; }
+    @media (prefers-color-scheme: dark) { html { background: #100f0c; } }
+    #boot {
+      position: fixed; inset: 0; display: grid; place-items: center;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 11px; letter-spacing: .24em; text-transform: uppercase;
+      color: #77716a; background: inherit; transition: opacity .3s ease;
     }
-    .app-loading.loaded {
-      opacity: 0;
-      visibility: hidden;
-    }
-    .spinner {
-      width: 50px;
-      height: 50px;
-      border: 4px solid rgba(255, 255, 255, 0.3);
-      border-top-color: #fff;
-      border-radius: 50%;
-      animation: spin 1s linear infinite;
-    }
-    .loading-text {
-      color: #fff;
-      margin-top: 1rem;
-      font-size: 1rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
+    #boot.done { opacity: 0; pointer-events: none; }
   </style>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
-  <div class="app-loading" id="app-loading">
-    <div class="spinner"></div>
-    <p class="loading-text">Loading...</p>
-  </div>
+  <div id="boot" aria-hidden="true">Dustine Lee A. Dequito</div>
   <app-root></app-root>
   <script>
-    window.addEventListener('load', function() {
-      setTimeout(function() {
-        var loader = document.getElementById('app-loading');
-        if (loader) {
-          loader.classList.add('loaded');
-          setTimeout(function() {
-            loader.remove();
-          }, 500);
-        }
-      }, 500);
+    document.addEventListener('DOMContentLoaded', function () {
+      var b = document.getElementById('boot');
+      if (b) { b.classList.add('done'); setTimeout(function () { b.remove(); }, 400); }
     });
   </script>
 </body>

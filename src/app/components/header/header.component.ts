@@ -1,97 +1,77 @@
-import { Component, HostListener, OnInit, OnDestroy, Inject, PLATFORM_ID } from '@angular/core';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { ThemeService } from '../../services/theme.service';
-import { LanguageSwitcherComponent } from '../language-switcher/language-switcher.component';
+import { Component, HostListener, OnDestroy, OnInit, signal } from '@angular/core';
 import { RESUME_DATA } from '../../data/resume-data';
+
+type Theme = 'light' | 'dark';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [CommonModule, LanguageSwitcherComponent],
   templateUrl: './header.component.html',
-  styleUrl: './header.component.scss'
+  styleUrl: './header.component.scss',
 })
 export class HeaderComponent implements OnInit, OnDestroy {
-  isScrolled = false;
-  isMobileMenuOpen = false;
-  activeSection = 'hero';
-  private observer: IntersectionObserver | null = null;
-  
-  socialLinks = RESUME_DATA.personalInfo.socialLinks;
+  readonly data = RESUME_DATA;
+  readonly scrolled = signal(false);
+  readonly progress = signal(0);
+  readonly menuOpen = signal(false);
+  readonly theme = signal<Theme>('light');
 
-  navLinks = [
-    { label: 'About', target: 'about' },
-    { label: 'Skills', target: 'skills' },
-    { label: 'Experience', target: 'experience' },
-    { label: 'Projects', target: 'projects' },
-    { label: 'Education', target: 'education' },
-    { label: 'Contact', target: 'contact' }
-  ];
+  private scrollQueued = false;
 
-  constructor(
-    public themeService: ThemeService,
-    @Inject(PLATFORM_ID) private platformId: Object
-  ) {}
-
-  ngOnInit() {
-    if (isPlatformBrowser(this.platformId)) {
-      this.setupIntersectionObserver();
-    }
+  ngOnInit(): void {
+    const saved = localStorage.getItem('theme') as Theme | null;
+    const prefersDark =
+      typeof matchMedia !== 'undefined' && matchMedia('(prefers-color-scheme: dark)').matches;
+    this.applyTheme(saved ?? (prefersDark ? 'dark' : 'light'));
+    this.updateProgress();
   }
 
-  ngOnDestroy() {
-    if (this.observer) {
-      this.observer.disconnect();
-    }
+  ngOnDestroy(): void {
+    document.body.style.overflow = '';
   }
 
-  private setupIntersectionObserver() {
-    const options: IntersectionObserverInit = {
-      root: null,
-      rootMargin: '-70px 0px -50% 0px',
-      threshold: 0
-    };
+  toggleTheme(): void {
+    this.applyTheme(this.theme() === 'dark' ? 'light' : 'dark');
+  }
 
-    this.observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          this.activeSection = entry.target.id;
-        }
-      });
-    }, options);
+  toggleMenu(): void {
+    const next = !this.menuOpen();
+    this.menuOpen.set(next);
+    document.body.style.overflow = next ? 'hidden' : '';
+  }
 
-    // Observe all sections
-    const sections = ['hero', ...this.navLinks.map(link => link.target)];
-    sections.forEach((sectionId) => {
-      const element = document.getElementById(sectionId);
-      if (element && this.observer) {
-        this.observer.observe(element);
-      }
-    });
+  closeMenu(): void {
+    if (this.menuOpen()) {
+      this.menuOpen.set(false);
+      document.body.style.overflow = '';
+    }
   }
 
   @HostListener('window:scroll')
-  onWindowScroll() {
-    this.isScrolled = window.scrollY > 50;
-  }
-
-  toggleMobileMenu() {
-    this.isMobileMenuOpen = !this.isMobileMenuOpen;
-  }
-
-  closeMobileMenu() {
-    this.isMobileMenuOpen = false;
-  }
-
-  scrollTo(target: string) {
-    const element = document.getElementById(target);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-      this.closeMobileMenu();
+  onScroll(): void {
+    if (this.scrollQueued) {
+      return;
     }
+    this.scrollQueued = true;
+    requestAnimationFrame(() => {
+      this.updateProgress();
+      this.scrollQueued = false;
+    });
   }
 
-  toggleTheme() {
-    this.themeService.toggleTheme();
+  private updateProgress(): void {
+    const top = window.scrollY;
+    const height = document.documentElement.scrollHeight - window.innerHeight;
+    this.scrolled.set(top > 12);
+    this.progress.set(height > 0 ? Math.min(1, top / height) : 0);
+  }
+
+  private applyTheme(theme: Theme): void {
+    this.theme.set(theme);
+    document.documentElement.classList.toggle('theme-dark', theme === 'dark');
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', theme === 'dark' ? '#100f0c' : '#fbf8f1');
+    localStorage.setItem('theme', theme);
   }
 }

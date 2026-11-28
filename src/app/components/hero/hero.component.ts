@@ -1,30 +1,39 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnDestroy, OnInit, signal } from '@angular/core';
 import { RESUME_DATA } from '../../data/resume-data';
-import { TypingDirective } from '../../directives/typing.directive';
-import { ParallaxDirective } from '../../directives/parallax.directive';
+import { RevealDirective } from '../../shared/reveal.directive';
 
 @Component({
   selector: 'app-hero',
   standalone: true,
-  imports: [CommonModule, TypingDirective, ParallaxDirective],
+  imports: [RevealDirective],
   templateUrl: './hero.component.html',
-  styleUrl: './hero.component.scss'
+  styleUrl: './hero.component.scss',
 })
-export class HeroComponent {
-  personalInfo = RESUME_DATA.personalInfo;
+export class HeroComponent implements OnInit, OnDestroy {
+  readonly data = RESUME_DATA;
+  readonly info = RESUME_DATA.personalInfo;
+  readonly clock = signal('');
 
-  typingTexts = [
-    'Advanced App Engineering Specialist',
-    'Full-Stack Developer',
-    'Angular Expert',
-    'React Developer'
-  ];
+  private timer?: ReturnType<typeof setInterval>;
 
-  scrollTo(target: string) {
-    const element = document.getElementById(target);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+  ngOnInit(): void {
+    const tick = () => {
+      this.clock.set(
+        new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Manila',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false,
+        }).format(new Date())
+      );
+    };
+    tick();
+    this.timer = setInterval(tick, 30000);
+  }
+
+  ngOnDestroy(): void {
+    if (this.timer) {
+      clearInterval(this.timer);
     }
   }
 }

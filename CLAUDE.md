@@ -1,36 +1,49 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guidance for agents working in this repository.
 
-## Project Overview
+## Project overview
 
-Angular 17 portfolio/resume website for Dustine Lee A. Dequito. Single-page application using standalone components with SCSS styling and Font Awesome icons.
+Angular 17 standalone-component portfolio/CV for Dustine Lee A. Dequito (Senior Frontend Engineer,
+UI Tech Lead, Cebu PH). Single page, SCSS, Font Awesome icons, no UI kit. Design intent: an
+editorial "engineering dossier" — warm paper background, ink text, one vermilion accent, hairline
+rules and a visible column grid instead of cards and gradients.
 
 ## Commands
 
 ```bash
-npm start           # Dev server at http://localhost:4200
-npm run build       # Production build to dist/dustine-portfolio
-npm test            # Unit tests via Karma
-ng generate component components/name  # New component (use components/ folder)
+npm start                                     # dev server at http://localhost:4200
+npm run build                                 # production build -> dist/dustine-portfolio
+npx ng build --configuration development      # fast build, no budgets/minification
+npm test                                      # Karma + Jasmine
+ng generate component components/name --standalone --style=scss
 ```
 
 ## Architecture
 
-**Data-Driven Design**: All resume content is centralized in `src/app/data/resume-data.ts`. The `RESUME_DATA` constant contains personal info, skills, experience, projects, and education. Components consume this data via TypeScript interfaces (`Skill`, `Experience`, `Project`, `Education`, `ResumeData`).
+- **Data-driven**: all content lives in `src/app/data/resume-data.ts` (`RESUME_DATA`), typed by the
+  interfaces at the top of that file. Components only read from it — never hard-code copy or
+  numbers in templates.
+- **Standalone components only** (no NgModule), bootstrapped from `src/main.ts`.
+- **Sections**: `header` (sticky nav, theme toggle, mobile sheet), `hero`, `work`, `experience`,
+  `skills`, `about`, `contact`.
+- **Shared**: `src/app/shared/reveal.directive.ts` — IntersectionObserver scroll reveal
+  (`appReveal="120"`, value = stagger delay in ms).
+- **Styling**: design tokens are CSS custom properties in `src/styles.scss` (`:root` and
+  `.theme-dark`). Component SCSS must use those variables rather than raw hex values so both
+  themes keep working. Keep each component stylesheet under 8 kB (Angular build budget warning).
 
-**Component Structure**: App uses standalone components (no NgModule). All section components live in `src/app/components/`:
-- `header` - Navigation
-- `hero` - Landing section
-- `about` - Profile summary
-- `skills` - Technical skills display
-- `experience` - Work history
-- `projects` - Project portfolio
-- `education` - Academic background
-- `contact` - Contact information
+## Conventions
 
-**Styling**: SCSS with Font Awesome icons loaded globally via `angular.json`.
+- Theme is a class on `<html>` (`theme-dark`), persisted in `localStorage.theme` and initialised in
+  `HeaderComponent`.
+- Fonts: Fraunces (display), IBM Plex Sans (body), JetBrains Mono (labels), loaded from Google
+  Fonts in `src/index.html`.
+- Do not add fabricated content: no invented testimonials, certifications, client names or
+  metrics. Every number in the UI must trace back to the CV in `src/assets/`.
+- Angular template syntax uses `@if` / `@for` blocks; escape a literal `@` as `&#64;`.
 
 ## Deployment
 
-GitHub Pages via GitHub Actions (`.github/workflows/deploy.yml`). Pushes to `main` trigger automatic deployment with `--base-href /portfolio/`.
+GitHub Pages via `.github/workflows/deploy.yml`; pushes to `main` build with
+`--base-href /portfolio/` and deploy automatically.

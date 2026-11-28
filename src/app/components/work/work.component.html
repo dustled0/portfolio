@@ -1,0 +1,70 @@
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-index">01 — Work</span>
+      <div>
+        <h2 class="section-title">Products I shipped, with the <em>receipts</em>.</h2>
+        <p class="section-sub">
+          No mockups and no invented metrics. Each entry below is work you can verify — a live
+          site, a public repository, or a product that has been running in production.
+        </p>
+      </div>
+    </div>
+
+    <ol class="work">
+      @for (item of data.work; track item.index; let last = $last) {
+        <li class="work__item" appReveal>
+          <div class="work__meta">
+            <span class="work__index">{{ item.index }}</span>
+            <span class="work__period">{{ item.period }}</span>
+            <span class="work__kicker">{{ item.kicker }}</span>
+          </div>
+
+          <div class="work__body">
+            <h3 class="work__title">{{ item.title }}</h3>
+            <p class="work__summary">{{ item.summary }}</p>
+
+            <ul class="work__points">
+              @for (point of item.points; track $index) {
+                <li>{{ point }}</li>
+              }
+            </ul>
+
+            <div class="work__foot">
+              <div class="tag-row">
+                @for (tech of item.stack; track tech) {
+                  <span class="tag">{{ tech }}</span>
+                }
+              </div>
+
+              @if (item.links?.length) {
+                <div class="work__links">
+                  @for (link of item.links; track link.label) {
+                    <a class="work__link" [href]="link.href" target="_blank" rel="noopener">
+                      {{ link.label }}
+                      <i class="fa-solid fa-arrow-up-right" aria-hidden="true"></i>
+                    </a>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+
+          <dl class="work__metrics">
+            @for (metric of item.metrics; track metric.label) {
+              <div class="work__metric">
+                <dt>{{ metric.label }}</dt>
+                <dd>{{ metric.value }}</dd>
+              </div>
+            }
+          </dl>
+        </li>
+      }
+    </ol>
+
+    <p class="work__note">
+      <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+      NDA work is described by scope and technology only. References available on request.
+    </p>
+  </div>
+</section>

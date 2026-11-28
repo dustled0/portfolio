@@ -1,67 +1,63 @@
-<header class="header" role="banner" [class.header--scrolled]="isScrolled">
-  <div class="header__container">
-    <a class="header__logo" (click)="scrollTo('hero')" (keydown.enter)="scrollTo('hero')" tabindex="0" aria-label="Go to top of page">
-      <span class="header__logo-text">DD</span>
+<header class="bar" [class.bar--scrolled]="scrolled()">
+  <div class="wrap bar__inner">
+    <a class="brand" href="#top" (click)="closeMenu()" aria-label="Dustine Dequito — home">
+      <span class="brand__mark" aria-hidden="true">DD</span>
+      <span class="brand__text">
+        <span class="brand__name">{{ data.personalInfo.shortName }}</span>
+        <span class="brand__role">Senior Frontend Engineer</span>
+      </span>
     </a>
 
-    <div class="header__actions">
-      <!-- Language switcher hidden until translations are ready -->
-
-      <!-- Social Links -->
-      @if (socialLinks) {
-        @if (socialLinks.github) {
-          <a [href]="socialLinks.github" target="_blank" rel="noopener noreferrer" 
-             class="header__social-link" aria-label="GitHub Profile">
-            <i class="fab fa-github" aria-hidden="true"></i>
-          </a>
-        }
-        @if (socialLinks.linkedin) {
-          <a [href]="socialLinks.linkedin" target="_blank" rel="noopener noreferrer" 
-             class="header__social-link" aria-label="LinkedIn Profile">
-            <i class="fab fa-linkedin" aria-hidden="true"></i>
-          </a>
-        }
+    <nav class="nav" aria-label="Sections">
+      @for (item of data.nav; track item.id; let i = $index) {
+        <a class="nav__link" [href]="'#' + item.id">
+          <span class="nav__num">0{{ i + 1 }}</span>{{ item.label }}
+        </a>
       }
+    </nav>
 
-      <!-- Resume download button hidden -->
-
+    <div class="actions">
       <button
-        class="theme-toggle"
-        (click)="toggleTheme()"
-        [attr.aria-label]="(themeService.darkMode$ | async) ? 'Switch to light mode' : 'Switch to dark mode'">
-        <i class="fas" [class.fa-moon]="!(themeService.darkMode$ | async)" [class.fa-sun]="(themeService.darkMode$ | async)" aria-hidden="true"></i>
+        type="button"
+        class="icon-btn"
+        (click)="toggleTheme()" title="Toggle colour theme"
+        [attr.aria-label]="theme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+      >
+        <i class="fa-solid" [class.fa-moon]="theme() === 'light'" [class.fa-sun]="theme() === 'dark'"></i>
       </button>
 
+      <a class="bar__cta" [href]="data.personalInfo.resumePath" download>
+        <i class="fa-solid fa-arrow-down-long" aria-hidden="true"></i>
+        <span>Résumé</span>
+      </a>
+
       <button
-        class="header__mobile-toggle"
-        (click)="toggleMobileMenu()"
-        [attr.aria-expanded]="isMobileMenuOpen"
-        aria-controls="main-nav"
-        aria-label="Toggle navigation menu">
-        <span class="hamburger" [class.hamburger--open]="isMobileMenuOpen">
-          <span class="hamburger__line"></span>
-          <span class="hamburger__line"></span>
-          <span class="hamburger__line"></span>
-        </span>
+        type="button"
+        class="icon-btn icon-btn--menu"
+        (click)="toggleMenu()"
+        [attr.aria-expanded]="menuOpen()"
+        aria-controls="mobile-menu"
+        [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'"
+      >
+        <i class="fa-solid" [class.fa-bars]="!menuOpen()" [class.fa-xmark]="menuOpen()"></i>
       </button>
     </div>
-
-    <nav id="main-nav" class="header__nav" role="navigation" aria-label="Main navigation" [class.header__nav--open]="isMobileMenuOpen">
-      <ul class="header__nav-list">
-        @for (link of navLinks; track link.target) {
-          <li class="header__nav-item">
-            <a
-              class="header__nav-link"
-              [class.header__nav-link--active]="activeSection === link.target"
-              (click)="scrollTo(link.target)"
-              (keydown.enter)="scrollTo(link.target)"
-              [attr.aria-current]="activeSection === link.target ? 'true' : null"
-              tabindex="0">
-              {{ link.label }}
-            </a>
-          </li>
-        }
-      </ul>
-    </nav>
   </div>
+
+  <div class="bar__progress" [style.transform]="'scaleX(' + progress() + ')'" aria-hidden="true"></div>
 </header>
+
+<div class="sheet" id="mobile-menu" [class.sheet--open]="menuOpen()">
+  <nav class="sheet__nav" aria-label="Sections">
+    @for (item of data.nav; track item.id; let i = $index) {
+      <a class="sheet__link" [href]="'#' + item.id" (click)="closeMenu()">
+        <span class="nav__num">0{{ i + 1 }}</span>{{ item.label }}
+        <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i>
+      </a>
+    }
+  </nav>
+  <div class="sheet__foot">
+    <a class="sheet__mail" [href]="'mailto:' + data.personalInfo.email">{{ data.personalInfo.email }}</a>
+    <a class="btn" [href]="data.personalInfo.resumePath" download>Download résumé (PDF)</a>
+  </div>
+</div>

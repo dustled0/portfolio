@@ -1,27 +1,57 @@
-# DustinePortfolio
+# Dustine Lee A. Dequito — Portfolio
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.17.
+A recruiter-facing portfolio and CV for a Senior Frontend Engineer / UI Tech Lead, built as a
+data-driven Angular 17 single-page application.
 
-## Development server
+**Live:** https://dustled0.github.io/portfolio/
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## What's inside
 
-## Code scaffolding
+- **Editorial "engineering dossier" design** — warm paper, ink, one signal accent. Fraunces for
+  display, IBM Plex Sans for body, JetBrains Mono for metadata. Light and dark themes, both
+  first-class.
+- **Content is data, not markup** — every claim, metric, role and skill lives in
+  `src/app/data/resume-data.ts`. Update the résumé there and the whole page follows.
+- **Only verifiable claims** — metrics come from the CV (14+ years, 4 engineers led, 40% manual
+  QA removed, 1,100+ automated tests). No invented testimonials, certifications or statistics.
+- **Print-friendly** — `Ctrl/Cmd + P` produces a clean, ink-light version of the page.
+- **Performance** — ~273 kB raw / ~73 kB transfer for the initial bundle; no UI kit beyond
+  Angular itself, Font Awesome for icons.
+- **Accessibility** — semantic landmarks, skip link, visible focus states,
+  `prefers-reduced-motion` and `prefers-color-scheme` support, 44px+ touch targets.
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Sections
 
-## Build
+| # | Section | Component |
+|---|---------|-----------|
+| 01 | Selected work with metrics | `components/work` |
+| 02 | Work history timeline | `components/experience` |
+| 03 | Capabilities matrix | `components/skills` |
+| 04 | About, principles, education | `components/about` |
+| 05 | Contact + footer | `components/contact` |
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## Development
 
-## Running unit tests
+```bash
+npm install
+npm start          # dev server on http://localhost:4200
+npm run build      # production build to dist/dustine-portfolio
+npm test           # Karma unit tests
+```
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+Generate a new section:
 
-## Running end-to-end tests
+```bash
+ng generate component components/name --standalone --style=scss
+```
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+## Editing content
 
-## Further help
+All copy, metrics and history live in `src/app/data/resume-data.ts` as typed objects
+(`WorkItem`, `Job`, `SkillGroup`, `Principle`, …). The PDF behind every "Download résumé" button is
+`src/assets/dustine-lee-dequito-resume.pdf`.
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+## Deployment
+
+`.github/workflows/deploy.yml` builds on every push to `main` and publishes to GitHub Pages with
+`--base-href /portfolio/`.

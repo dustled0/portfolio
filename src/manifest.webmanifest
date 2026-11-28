@@ -1,12 +1,12 @@
 {
-  "name": "Dustine Lee A. Dequito - Portfolio",
-  "short_name": "Dustine Portfolio",
-  "theme_color": "#1E3A5F",
-  "background_color": "#F7FAFC",
+  "name": "Dustine Lee A. Dequito — Senior Frontend Engineer",
+  "short_name": "Dustine Dequito",
+  "theme_color": "#fbf8f1",
+  "background_color": "#fbf8f1",
   "display": "standalone",
   "scope": "./",
   "start_url": "./",
-  "description": "Portfolio of Dustine Lee A. Dequito - Advanced App Engineering Specialist with 15+ years of experience in Angular, React, and web development.",
+  "description": "Portfolio of Dustine Lee A. Dequito — Senior Frontend Engineer and UI Tech Lead. React, Angular, TypeScript, PostgreSQL. Cebu, PH — open to remote.",
   "icons": [
     {
       "src": "assets/icons/icon-72x72.png",
